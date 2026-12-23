@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>صيدلية الأساس — صحتك أساسنا</title>
+<meta name="description" content="صيدلية الأساس: أدوية ومستلزمات صحية، استشارة صيدلاني، وتوصيل طلبك عبر واتساب.">
+<meta name="theme-color" content="#06261f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2306261f'/%3E%3Cg transform='rotate(40 32 32)'%3E%3Crect x='20' y='8' width='24' height='48' rx='12' fill='%23f3efe3'/%3E%3Cpath d='M20 32V20a12 12 0 0 1 24 0v12z' fill='%232ed3a0'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Readex+Pro:wght@300..700&family=Reem+Kufi:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="is-loading">
+
+<!-- أيقونات -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-pill" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="8" width="19" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="M8.6 8.6l6.8 6.8"/></g></symbol>
+    <symbol id="i-wind" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h11a3 3 0 1 0-3-3M3 15h15a3 3 0 1 1-3 3M3 12h7"/></g></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15"/><path d="M5 19c3-5 6-8 10-10"/></g></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></g></symbol>
+    <symbol id="i-baby" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9 10v.01M15 10v.01M9.5 14.5c1.5 1.5 3.5 1.5 5 0M12 3.5c1 0 2 .6 2 1.6"/></g></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5s6 6.2 6 10.5a6 6 0 0 1-12 0c0-4.3 6-10.5 6-10.5z"/><path d="M9.5 14.5a2.7 2.7 0 0 0 2.5 2"/></g></symbol>
+    <symbol id="i-cross" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M12 8v8M8 12h8"/></g></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/><path d="M7 12h2l1.3-2.2 2 4 1.2-1.8H17"/></g></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.2l2 11h10.2l1.8-8H6.2"/><circle cx="9" cy="19" r="1.2"/><circle cx="17" cy="19" r="1.2"/></g></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5m6-6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5h11v9h-11zM13.5 9.5h4l3 3v3h-7"/><circle cx="7" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/></g></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.5-3 7.6-7.5 9.5-4.5-1.9-7.5-5-7.5-9.5V6z"/><path d="M8.7 12l2.3 2.3 4.3-4.6"/></g></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.700 2 7.500 6"/></g></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s6.5-5.6 6.5-11a6.500 6.500 0 0 0-13 0c0 5.400 6.500 11 6.500 11z"/><circle cx="12" cy="10" r="2.300"/></g></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></g></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M20.500 3.500L10 14M20.500 3.500l-6.500 17-3.500-6.500L4 10.500z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.500 3.500h8l4 4v13h-12z"/><path d="M14 3.500v4.500h4.500M9 13h6M9 16.500h4"/></g></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.040 2C6.500 2 2 6.480 2 12.010c0 1.770.46 3.490 1.340 5L2 22l5.140-1.310a10 10 0 0 0 4.900 1.250h.01c5.530 0 10.040-4.490 10.040-10.020C22.090 6.480 17.570 2 12.040 2zm0 18.260h-.01a8.300 8.300 0 0 1-4.230-1.160l-.3-.18-3.050.78.820-2.970-.2-.31a8.270 8.270 0 0 1-1.270-4.410c0-4.580 3.740-8.310 8.350-8.310a8.300 8.300 0 0 1 8.340 8.320c0 4.580-3.740 8.310-8.350 8.310zm4.570-6.220c-.25-.12-1.480-.73-1.710-.81-.23-.08-.4-.12-.56.12-.17.250-.65.810-.8.980-.14.170-.29.190-.54.060a6.800 6.800 0 0 1-2-1.240 7.500 7.500 0 0 1-1.390-1.720c-.15-.25-.02-.39.110-.51.110-.11.250-.29.370-.44.120-.15.170-.25.250-.42.080-.17.040-.31-.02-.44-.06-.12-.56-1.350-.77-1.850-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.060-.67.310-.23.250-.88.860-.88 2.100s.9 2.430 1.030 2.600c.12.170 1.770 2.700 4.280 3.790.6.260 1.070.41 1.430.53.600.19 1.150.16 1.580.1.480-.07 1.480-.6 1.690-1.190.21-.58.21-1.080.15-1.190-.07-.1-.23-.17-.48-.29z"/></symbol>
+  </defs>
+</svg>
+
+<!-- شاشة الافتتاح: الكبسولة تنفتح -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro__stage">
+    <div class="capsule-wrap" id="introCapsule"></div>
+    <div class="intro__brand">
+      <div class="intro__logo"><svg viewBox="0 0 24 24"><use href="#i-cross"/></svg></div>
+      <h1>صيدلية الأساس</h1>
+      <p>صحتك... أساسنا</p>
+    </div>
+  </div>
+  <button class="intro__skip" id="introSkip">تخطّي</button>
+</div>
+
+<div class="progress" id="progress"></div>
+
+<!-- الهيدر -->
+<header class="header" id="header">
+  <div class="container header__in">
+    <a href="#home" class="brand" aria-label="صيدلية الأساس">
+      <span class="brand__mark">
+        <svg viewBox="0 0 48 48"><g transform="rotate(40 24 24)"><rect x="14" y="4" width="20" height="40" rx="10" fill="#f3efe3"/><path d="M14 24V14a10 10 0 0 1 20 0v10z" fill="#2ed3a0"/><path d="M14 24h20" stroke="#06261f" stroke-width="1.5"/></g></svg>
+      </span>
+      <span class="brand__txt"><b>الأساس</b><small>صيدلية</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#categories">الأقسام</a>
+      <a href="#products">المنتجات</a>
+      <a href="#how">كيف تطلب</a>
+      <a href="#ai">المساعد الذكي</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+    <div class="header__act">
+      <button class="cart-btn magnetic" id="cartBtn" aria-label="السلة">
+        <svg><use href="#i-cart"/></svg><span class="cart-btn__count" id="cartCount">0</span>
+      </button>
+      <button class="burger" id="burger" aria-label="القائمة"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- الهيرو -->
+<section class="hero" id="home">
+  <div class="hero__bg">
+    <span class="orb orb--a"></span><span class="orb orb--b"></span>
+    <div class="grain"></div>
+  </div>
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <span class="eyebrow reveal"><i class="dot"></i> صيدلية الأساس · استشارة وتوصيل</span>
+      <h2 class="hero__title">
+        <span class="split">صحتك</span>
+        <span class="split split--accent">أساسنا</span>
+        <span class="split">وطلبك لباب بيتك.</span>
+      </h2>
+      <p class="hero__lead reveal">أدوية ومستلزمات صحية أصلية، وصيدلاني يجاوبك بأي وقت. اختار طلبك، وأرسله بضغطة وحدة على واتساب.</p>
+      <div class="hero__cta reveal">
+        <a href="#products" class="btn btn--primary magnetic"><span>تسوّق الآن</span><svg><use href="#i-arrow"/></svg></a>
+        <button class="btn btn--ghost magnetic" data-open-ai><svg><use href="#i-spark"/></svg><span>اسأل المساعد الذكي</span></button>
+      </div>
+      <ul class="hero__trust reveal">
+        <li><svg><use href="#i-shield"/></svg>أدوية أصلية</li>
+        <li><svg><use href="#i-user"/></svg>صيدلاني مختص</li>
+        <li><svg><use href="#i-truck"/></svg>توصيل للباب</li>
+      </ul>
+    </div>
+
+    <div class="hero__visual" id="heroVisual">
+      <div class="ring ring--1"></div><div class="ring ring--2"></div>
+      <div class="hero__capsule" id="heroCapsule"></div>
+      <div class="float-chip chip--a"><svg><use href="#i-truck"/></svg><div><b>توصيل سريع</b><small>لباب بيتك</small></div></div>
+      <div class="float-chip chip--b"><svg><use href="#i-wa"/></svg><div><b>اطلب بواتساب</b><small>بدون تسجيل</small></div></div>
+      <div class="float-chip chip--c"><svg><use href="#i-spark"/></svg><div><b>مساعد ذكي</b><small>يرشّحلك المنتج</small></div></div>
+    </div>
+  </div>
+  <a href="#categories" class="scroll-cue" aria-label="انزل"><span></span></a>
+</section>
+
+<!-- شريط متحرك -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>أدوية أصلية</span><i>✚</i><span>استشارة صيدلاني</span><i>✚</i><span>توصيل لباب البيت</span><i>✚</i><span>خصوصية تامة</span><i>✚</i><span>طلب عبر واتساب</span><i>✚</i>
+    <span>أدوية أصلية</span><i>✚</i><span>استشارة صيدلاني</span><i>✚</i><span>توصيل لباب البيت</span><i>✚</i><span>خصوصية تامة</span><i>✚</i><span>طلب عبر واتساب</span><i>✚</i>
+  </div>
+</div>
+
+<!-- الأقسام (Bento) -->
+<section class="section" id="categories">
+  <div class="container">
+    <header class="sec-head">
+      <span class="eyebrow reveal">الأقسام</span>
+      <h2 class="reveal">كل شي تحتاجه، <em>مرتّب</em> بمكانه.</h2>
+      <p class="reveal">اضغط على أي قسم وتنفلتر المنتجات مباشرة.</p>
+    </header>
+    <div class="bento" id="bento"></div>
+  </div>
+</section>
+
+<!-- المنتجات -->
+<section class="section section--tint" id="products">
+  <div class="container">
+    <header class="sec-head sec-head--row">
+      <div>
+        <span class="eyebrow reveal">المنتجات</span>
+        <h2 class="reveal">اختار، ضيف للسلة، <em>وأرسل</em>.</h2>
+      </div>
+      <label class="search reveal"><svg><use href="#i-search"/></svg><input id="search" type="search" placeholder="دوّر على منتج..." autocomplete="off"></label>
+    </header>
+    <div class="chips reveal" id="chips"></div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>ما لكينا هالمنتج. اسأل المساعد الذكي أو راسلنا على واتساب ونوفّرلك إياه.</p>
+    <div class="rx reveal">
+      <div class="rx__ico"><svg><use href="#i-file"/></svg></div>
+      <div class="rx__txt"><h3>عندك وصفة طبية؟</h3><p>صوّرها وأرسلها لنا على واتساب، والصيدلاني يجهّز طلبك.</p></div>
+      <a class="btn btn--light magnetic" id="rxBtn" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span>أرسل الوصفة</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- كيف تطلب -->
+<section class="section" id="how">
+  <div class="container">
+    <header class="sec-head">
+      <span class="eyebrow reveal">كيف تطلب</span>
+      <h2 class="reveal">ثلاث خطوات... <em>وخلصت</em>.</h2>
+    </header>
+    <ol class="steps">
+      <li class="step reveal" style="--d:0"><span class="step__n">01</span><div class="step__ico"><svg><use href="#i-search"/></svg></div><h3>اختار منتجاتك</h3><p>تصفّح الأقسام أو اسأل المساعد الذكي وهو يرشّحلك.</p></li>
+      <li class="step reveal" style="--d:1"><span class="step__n">02</span><div class="step__ico"><svg><use href="#i-cart"/></svg></div><h3>راجع سلتك</h3><p>عدّل الكميات واكتب اسمك وعنوانك.</p></li>
+      <li class="step reveal" style="--d:2"><span class="step__n">03</span><div class="step__ico"><svg><use href="#i-wa"/></svg></div><h3>أرسل على واتساب</h3><p>ينفتح الواتساب برسالة جاهزة، نأكد ونوصّل.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- المساعد الذكي -->
+<section class="section ai-sec" id="ai">
+  <div class="container ai-sec__grid">
+    <div class="ai-sec__copy">
+      <span class="eyebrow eyebrow--light reveal"><svg><use href="#i-spark"/></svg> مساعد الأساس الذكي</span>
+      <h2 class="reveal">احچي وياه <em>مثل ما تحچي</em> وي صيدلاني.</h2>
+      <p class="reveal">اكتب شنو تحس أو شنو تدور عليه، ويرشّحلك المنتجات المناسبة ويضيفها للسلة. للإرشاد العام فقط، ولا يغني عن الطبيب.</p>
+      <button class="btn btn--primary magnetic reveal" data-open-ai><svg><use href="#i-spark"/></svg><span>ابدأ المحادثة</span></button>
+    </div>
+    <div class="ai-demo reveal">
+      <div class="ai-demo__bar"><i></i><i></i><i></i><span>مساعد الأساس</span></div>
+      <div class="bubble bubble--user">عندي صداع من الصبح</div>
+      <div class="bubble bubble--bot">الصداع غالباً سببه قلة نوم أو جفاف. اشرب ماي زين وارتاح، وهذي منتجات تنفعك 👇</div>
+      <div class="mini-prod"><span style="background:#2ed3a0"></span><b>باراسيتامول 500</b><em>2,500 د.ع</em></div>
+    </div>
+  </div>
+</section>
+
+<!-- تواصل -->
+<section class="section" id="contact">
+  <div class="container contact">
+    <div class="contact__card reveal">
+      <span class="eyebrow">تواصل وياها</span>
+      <h2>نحن بخدمتك.</h2>
+      <ul>
+        <li><svg><use href="#i-pin"/></svg><span id="cAddr"></span></li>
+        <li><svg><use href="#i-clock"/></svg><span id="cHours"></span></li>
+        <li><svg><use href="#i-wa"/></svg><span id="cPhone" dir="ltr"></span></li>
+      </ul>
+      <a class="btn btn--primary magnetic" id="contactWa" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span>راسلنا على واتساب</span></a>
+    </div>
+    <div class="contact__art reveal" aria-hidden="true"><div class="hero__capsule" id="footCapsule"></div></div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__in">
+    <span>© <span id="yr"></span> صيدلية الأساس. جميع الحقوق محفوظة.</span>
+    <span class="footer__note">المحتوى للتوعية العامة ولا يغني عن استشارة الطبيب أو الصيدلاني.</span>
+  </div>
+</footer>
+
+<!-- Dock زجاجي عائم -->
+<nav class="dock" id="dock" aria-label="تنقل سريع">
+  <a href="#home" data-tip="الرئيسية"><svg><use href="#i-pill"/></svg></a>
+  <a href="#categories" data-tip="الأقسام"><svg><use href="#i-cross"/></svg></a>
+  <a href="#products" data-tip="المنتجات"><svg><use href="#i-cart"/></svg></a>
+  <a href="#how" data-tip="كيف تطلب"><svg><use href="#i-truck"/></svg></a>
+  <a href="#ai" data-tip="المساعد الذكي"><svg><use href="#i-spark"/></svg></a>
+  <a href="#contact" data-tip="تواصل"><svg><use href="#i-pin"/></svg></a>
+</nav>
+
+<!-- زر واتساب عائم -->
+<a class="wa-fab magnetic" id="waFab" target="_blank" rel="noopener" aria-label="واتساب"><svg><use href="#i-wa"/></svg></a>
+<button class="ai-fab magnetic" data-open-ai aria-label="المساعد الذكي"><svg><use href="#i-spark"/></svg><span>اسأل الأساس</span></button>
+
+<!-- السلة -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="السلة">
+  <div class="drawer__head"><h3>سلتك</h3><button class="icon-btn" data-close aria-label="إغلاق"><svg><use href="#i-close"/></svg></button></div>
+  <div class="drawer__body" id="cartBody"></div>
+  <form class="drawer__foot" id="orderForm" autocomplete="on">
+    <div class="seg" id="mode" role="radiogroup" aria-label="طريقة الاستلام">
+      <i class="seg__thumb"></i>
+      <button type="button" class="is-on" data-mode="delivery" role="radio"><svg><use href="#i-truck"/></svg>توصيل</button>
+      <button type="button" data-mode="pickup" role="radio"><svg><use href="#i-pin"/></svg>استلام</button>
+    </div>
+    <div class="field-row">
+      <label>الاسم<input name="name" required placeholder="اسمك الكريم" autocomplete="name"></label>
+      <label>رقم الهاتف<input name="phone" required inputmode="tel" dir="ltr" placeholder="07xx xxx xxxx" autocomplete="tel"></label>
+    </div>
+    <label id="addrLabel">العنوان<input name="addr" required placeholder="المنطقة، الشارع، أقرب نقطة دالة" autocomplete="street-address"></label>
+    <label>ملاحظات (اختياري)<input name="note" placeholder="مثلاً: الاتصال قبل الوصول"></label>
+    <div class="total"><span>المجموع</span><b id="cartTotal">0</b></div>
+    <small class="total__note">سعر التوصيل يتأكد معاك على واتساب. الدفع عند الاستلام.</small>
+    <button class="btn btn--wa magnetic" type="submit"><svg><use href="#i-wa"/></svg><span>أرسل الطلب على واتساب</span></button>
+  </form>
+</aside>
+
+<!-- المساعد الذكي -->
+<section class="chat" id="chat" aria-label="مساعد الأساس الذكي" aria-hidden="true">
+  <header class="chat__head">
+    <div class="chat__av"><svg><use href="#i-spark"/></svg><i></i></div>
+    <div><b>مساعد الأساس</b><small>متصل · يرد فوراً</small></div>
+    <button class="icon-btn" data-close-chat aria-label="إغلاق"><svg><use href="#i-close"/></svg></button>
+  </header>
+  <div class="chat__body" id="chatBody"></div>
+  <div class="chat__chips" id="chatChips"></div>
+  <form class="chat__form" id="chatForm">
+    <input id="chatInput" placeholder="اكتب شنو تحس أو شنو تدور عليه..." autocomplete="off">
+    <button aria-label="إرسال"><svg><use href="#i-send"/></svg></button>
+  </form>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
