@@ -28,7 +28,8 @@
   /* ---------- السلة ---------- */
   let cart = {};
   try { cart = JSON.parse(localStorage.getItem("asas_cart") || "{}"); } catch { cart = {}; }
-  const save = () => localStorage.setItem("asas_cart", JSON.stringify(cart));
+  const ss = { get: k => { try { return sessionStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch {} } };
+  const save = () => { try { localStorage.setItem("asas_cart", JSON.stringify(cart)); } catch {} };
   const count = () => Object.values(cart).reduce((a, b) => a + b, 0);
   const total = () => Object.entries(cart).reduce((s, [id, q]) => s + (PRODUCTS.find(p => p.id == id)?.price || 0) * q, 0);
 
@@ -88,7 +89,8 @@
     const pickup = mode === "pickup";
     const lines = Object.entries(cart).map(([id, q], i) => { const p = PRODUCTS.find(x => x.id == id); return `${i + 1}. ${p.name} × ${q} — ${money(p.price * q)}`; });
     const msg = `السلام عليكم، أريد طلب من ${C.name} 🌿\n\n${lines.join("\n")}\n\nالمجموع: ${money(total())}\n${pickup ? "🏪 الاستلام: من الصيدلية" : "🛵 الاستلام: توصيل (بدون أجور التوصيل)"}\n\n👤 الاسم: ${f.get("name")}\n📞 الهاتف: ${f.get("phone")}\n${pickup ? "" : "📍 العنوان: " + f.get("addr")}${f.get("note") ? "\n📝 ملاحظات: " + f.get("note") : ""}\n\nالدفع عند الاستلام.`;
-    window.open(waLink(msg), "_blank", "noopener");
+    const url = waLink(msg);
+    const a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener"; document.body.append(a); a.click(); a.remove();
     toast("تم تجهيز طلبك — كمّله من واتساب ✅");
   });
   let mode = "delivery";
@@ -271,8 +273,8 @@
   renderProducts(); setCat("all"); renderCart();
   const intro = $("#intro");
   function start() { document.body.classList.remove("is-loading"); document.body.classList.add("is-ready"); observeReveal(); setTimeout(() => intro.remove(), 1400); }
-  function endIntro() { if (intro.classList.contains("is-out")) return; intro.classList.add("is-out"); sessionStorage.setItem("asas_intro", "1"); setTimeout(start, 650); }
-  if (sessionStorage.getItem("asas_intro") || reduce) { intro.remove(); start(); }
+  function endIntro() { if (intro.classList.contains("is-out")) return; intro.classList.add("is-out"); ss.set("asas_intro", "1"); setTimeout(start, 650); }
+  if (ss.get("asas_intro") || reduce) { intro.remove(); start(); }
   else {
     setTimeout(() => intro.classList.add("is-open"), 1300);
     setTimeout(endIntro, 3300);
