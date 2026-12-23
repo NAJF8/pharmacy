@@ -52,10 +52,48 @@
     baby: { find: ["اطفال", "رضيع"], wa: true }, skin: { find: ["بشره", "شمس"] }, wound: { find: ["جروح", "تعقيم"] }, pressure: { find: ["ضغط", "سكر", "جهاز"] }
   };
   const SKIP = new Set(["delivery", "hours", "hello"]);
-  const kb = () => [...(window.AI_KB || []).filter(k => !SKIP.has(k.id)).map(k => Object.assign({}, k, PATCH[k.id] || {})), ...EXTRA]
-    .map(k => ({ ...k, _kw: k.kw.map(w => ({ raw: norm(w), t: toks(w) })) }));
+  /* ---------- الردود الثابتة (قابلة للتعديل من لوحة الإدارة) ---------- */
+  const DEFAULT_TEXTS = {
+  "welcome": "هلا وغلا بيك بـ{name} 💚\nأنا المساعد الذكي. احچيلي شنو تحس أو شنو تدور عليه، وأرشّحلك المنتج المناسب. (للإرشاد العام فقط، وما أغني عن الطبيب)",
+  "hello": "هلا وغلا! 💚 احچيلي شنو تحس أو شنو تدور عليه وأرشّحلك المنتج المناسب.",
+  "thanks": "الله يعافيك! بخدمتك دائماً 💚 إذا تحتاج أي شي ثاني احچيلي.",
+  "bye": "الله وياك، تشرفنا 🌿 صحة وعافية.",
+  "who": "أنا مساعد {name} الذكي 🤖 أرشّحلك المنتجات، أجاوب عن الأسعار والتوصيل، وأضيف طلبك للسلة. وللحالات الطبية الدقيقة الصيدلاني البشري يتكفّل بيها.",
+  "human": "أكيد، تواصل وي الصيدلاني مباشرة على واتساب وراح يجاوبك بأسرع وقت 💬",
+  "delivery": "الطلب سهل: ضيف المنتجات للسلة، اكتب اسمك وعنوانك، وينرسل طلبك جاهز على واتساب الصيدلية. نأكد وياك السعر وأجور ووقت التوصيل. الدفع عند الاستلام 🛵",
+  "hours": "🕘 الدوام: {hours}\n📞 {phone}",
+  "where": "📍 العنوان: {address}\n🕘 {hours}",
+  "pay": "الدفع عند الاستلام كاش. وإذا تريد طريقة ثانية اتفق وي الصيدلاني على واتساب.",
+  "rx": "للأدوية اللي تحتاج وصفة: صوّر الوصفة وارسلها على واتساب والصيدلاني يجهّز طلبك ويأكد التوفر 📄",
+  "genuine": "نوفّر أدوية ومستلزمات أصلية، وللتأكد من أي منتج بعينه الصيدلاني يجاوبك مباشرة على واتساب.",
+  "dose": "الجرعة وسلامة الدواء تختلف حسب العمر والوزن والحمل والأدوية الثانية اللي تاخذها، فما أكدر أعطي جرعة من هنا. اقرأ النشرة المرفقة أو كلّم الصيدلاني مباشرة على واتساب وهو يوصفلك بدقة 💚",
+  "doseNote": "أما الجرعة بالتحديد فالصيدلاني يحددها لك حسب حالتك.",
+  "emergency": "⚠️ الأعراض اللي ذكرتها ممكن تكون طارئة. لا تنتظر: توجّه لأقرب طوارئ أو اتصل بالإسعاف فوراً.",
+  "askSymptom": "سلامتك 🙏 وين الوجع أو شنو الأعراض بالضبط؟ اختار أو اكتب بالتفصيل:",
+  "unknown": "ما فهمت عليك تماماً 🙏 جرّب توضّح أكثر، مثلاً: «عندي صداع» أو «بكم الباراسيتامول» أو «أريد فيتامين سي». وإذا حالتك تحتاج صيدلاني، راسله على واتساب.",
+  "choose": "عندنا أكثر من خيار، أي واحد تقصد؟ اضغط + على اللي تريده 👇",
+  "alts": "هذي بدائل من نفس القسم:",
+  "cats": "هذي أقسامنا — اختار اللي يهمك:",
+  "cartEmpty": "سلتك فارغة حالياً. احچيلي شنو تحتاج وأرشّحلك 💚",
+  "cartClear": "تمام، فرّغت السلة 🧹",
+  "checkout": "ممتاز! افتح السلة، اكتب اسمك وعنوانك، وانرسل طلبك على واتساب الصيدلية 🛵",
+  "checkoutEmpty": "سلتك فارغة، اختار منتجاتك أول وبعدها نكمّل الطلب 🙂",
+  "empty": "اكتب سؤالك أو شنو تحس به 🙏"
+};
+  const INTENT_NAMES = { headache: "صداع", fever: "حرارة", cold: "زكام", cough: "كحة وحلق", allergy: "حساسية", stomach: "معدة وحموضة", diarrhea: "إسهال وجفاف", immunity: "مناعة وفيتامينات", baby: "أطفال", skin: "بشرة", wound: "جروح وإسعاف", pressure: "ضغط وسكر", sleep: "نوم", constip: "إمساك", nausea: "غثيان ودوخة", back: "ظهر ومفاصل", tooth: "أسنان", period: "دورة شهرية", hair: "شعر", eye: "عين", burn: "حروق", chronic: "أمراض مزمنة" };
+  const DEFAULT_QUICK = ["عندي صداع", "زكام وكحة", "حموضة ومعدة", "فيتامينات للمناعة", "كيف أطلب؟", "دوام الصيدلية"];
+  function defaultChat() {
+    const base = [...(window.AI_KB || []).filter(k => !SKIP.has(k.id)).map(k => Object.assign({}, k, PATCH[k.id] || {})), ...EXTRA];
+    return JSON.parse(JSON.stringify({
+      texts: DEFAULT_TEXTS, quick: DEFAULT_QUICK, redFlags: RED_RAW,
+      intents: base.map(k => ({ id: k.id, name: INTENT_NAMES[k.id] || k.id, enabled: true, kw: k.kw, reply: k.reply, tips: k.tips || [], products: k.products || [], find: k.find || [], wa: !!k.wa }))
+    }));
+  }
+  const fill = (s, C) => String(s || "").replace(/\{(name|hours|address|phone)\}/g, (_, k) => ({ name: C.name || "الصيدلية", hours: C.hours, address: C.address, phone: C.phoneDisplay })[k] || "");
 
-  const RED = ["الم صدر", "الم بالصدر", "الم في الصدر", "ضيق نفس", "ضيق تنفس", "صعوبه تنفس", "ما اقدر اتنفس", "ما اكدر اتنفس", "اختناق", "يختنق", "اغماء", "اغمي", "فقدان وعي", "تشنج", "نزيف شديد", "دم بالبراز", "دم بالقيء", "تقيا دم", "سم", "تسمم", "جرعه زايده", "ابتلع دواء", "ابتلعت", "انتحار", "جلطه", "شلل", "تورم الوجه", "تورم الحلق", "تورم اللسان", "لسان منتفخ", "الم شديد جدا", "حساسيه شديده"].map(norm);
+  const compile = intents => intents.filter(k => k.enabled !== false && (k.reply || "").trim() && (k.kw || []).length)
+    .map(k => ({ ...k, _kw: k.kw.map(w => ({ raw: norm(w), t: toks(w) })).filter(w => w.raw) }));
+  const RED_RAW = ["الم صدر", "الم بالصدر", "الم في الصدر", "ضيق نفس", "ضيق تنفس", "صعوبه تنفس", "ما اقدر اتنفس", "ما اكدر اتنفس", "اختناق", "يختنق", "اغماء", "اغمي", "فقدان وعي", "تشنج", "نزيف شديد", "دم بالبراز", "دم بالقيء", "تقيا دم", "سم", "تسمم", "جرعه زايده", "ابتلع دواء", "ابتلعت", "انتحار", "جلطه", "شلل", "تورم الوجه", "تورم الحلق", "تورم اللسان", "لسان منتفخ", "الم شديد جدا", "حساسيه شديده"];
 
   const W = {
     price: ["بكم", "سعر", "اسعار", "كلفه", "شكد", "بيش", "يسوه", "تكلف"], add: ["ضيف", "اضف", "اضيف", "حط", "خذ", "اريد", "ابي", "ابغي", "اطلب", "جيب", "زيد", "بدي"],
@@ -108,12 +146,15 @@
   /* ---------- الرد الرئيسي ---------- */
   function answer(text, c) {
     const X = Ctx(c), mem = X.mem, n = norm(text), q = toks(text);
+    const CH = c.CHAT || (c.CHAT = defaultChat()), TX = Object.assign({}, DEFAULT_TEXTS, CH.texts);
+    const T = k => fill(TX[k], X.C);
+    const RED = (CH.redFlags || RED_RAW).map(norm).filter(Boolean);
     const R = (reply, o = {}) => Object.assign({ reply, tips: [], products: [], chips: [] }, o);
     const recs = (ids, o) => { mem.lastIds = ids; return o; };
-    if (!n) return R("اكتب سؤالك أو شنو تحس به 🙏");
+    if (!n) return R(T("empty"));
 
     // 1) طوارئ
-    if (RED.some(r => n.includes(r) && (r !== "سم" || q.includes("سم")))) return R("⚠️ الأعراض اللي ذكرتها ممكن تكون طارئة. لا تنتظر: توجّه لأقرب طوارئ أو اتصل بالإسعاف فوراً.", { warn: true });
+    if (RED.some(r => n.includes(r) && (r !== "سم" || q.includes("سم")))) return R(T("emergency"), { warn: true });
 
     const qtyOf = () => { for (const t of n.split(" ")) { if (/^\d+$/.test(t) && +t > 0 && +t <= 50) return +t; if (NUMW[t]) return NUMW[t]; } return 1; };
     const addVerb = hasAny(q, W.add), asksPrice = hasAny(q, W.price);
@@ -122,15 +163,15 @@
     const autoAdd = addVerb && (addStrong || qtyExplicit);
 
     // 2) السلة
-    if (hasAny(q, W.remove) && (hasAny(q, W.cart) || hasAny(q, W.all) || /كل/.test(n))) return R("تمام، فرّغت السلة 🧹", { clear: true });
+    if (hasAny(q, W.remove) && (hasAny(q, W.cart) || hasAny(q, W.all) || /كل/.test(n))) return R(T("cartClear"), { clear: true });
     const cartIds = Object.keys(X.cart);
     if (!addStrong && (hasAny(q, W.cart) && !hasAny(q, W.checkout) || (hasAny(q, W.cart) && /شنو|شو|وين|شوف|عرض/.test(n)))) {
-      if (!cartIds.length) return R("سلتك فارغة حالياً. احچيلي شنو تحتاج وأرشّحلك 💚", { chips: ["عندي صداع", "فيتامينات للمناعة", "اعرض الأقسام"] });
+      if (!cartIds.length) return R(T("cartEmpty"), { chips: ["عندي صداع", "فيتامينات للمناعة", "اعرض الأقسام"] });
       let tot = 0; const lines = cartIds.map(id => { const p = X.P.find(x => x.id == id); if (!p) return ""; tot += p.price * X.cart[id]; return `• ${p.name} × ${X.cart[id]} — ${X.money(p.price * X.cart[id])}`; }).filter(Boolean);
       return R(`سلتك:\n${lines.join("\n")}\n\nالمجموع: ${X.money(tot)} (بدون التوصيل)`, { action: "cart", chips: ["أكمل الطلب", "فرّغ السلة"] });
     }
     if (hasAny(q, W.checkout) && (hasAny(q, W.cart) || /طلب|واتساب/.test(n) || (hasAny(q, ["كمل", "اكمل"]) && cartIds.length))) {
-      return cartIds.length ? R("ممتاز! افتح السلة، اكتب اسمك وعنوانك، وانرسل طلبك على واتساب الصيدلية 🛵", { action: "cart" }) : R("سلتك فارغة، اختار منتجاتك أول وبعدها نكمّل الطلب 🙂");
+      return cartIds.length ? R(T("checkout"), { action: "cart" }) : R(T("checkoutEmpty"));
     }
 
     // 3) سياق: ضيفه / الأول / كلهم
@@ -147,7 +188,7 @@
     // 4) أسئلة الجرعات والحمل
     const doseQ = hasPhrase(n, W.dose) || hasAny(q, W.safe);
     // 5) الأعراض
-    const sc = kb().map(k => {
+    const sc = compile(CH.intents || defaultChat().intents).map(k => {
       let s = 0;
       for (const w of k._kw) {
         if (w.t.length > 1) { if (n.includes(w.raw)) s += 2; } else if (w.t[0]) { const m = Math.max(0, ...q.map(t => match(t, w.t[0]))); if (m >= .6) s += 1.5 * m; }
@@ -157,7 +198,7 @@
 
     if (doseQ && (!top.length || hasPhrase(n, W.dose))) {
       const ids = top.length ? top[0].k.products?.filter(id => X.P.some(p => p.id == id)) || [] : [];
-      return R("الجرعة وسلامة الدواء تختلف حسب العمر والوزن والحمل والأدوية الثانية اللي تاخذها، فما أكدر أعطي جرعة من هنا. اقرأ النشرة المرفقة أو كلّم الصيدلاني مباشرة على واتساب وهو يوصفلك بدقة 💚", { wa: true, products: ids.slice(0, 2), tips: ["لا تجمع بين أكثر من دواء بنفس المادة الفعالة"] });
+      return R(T("dose"), { wa: true, products: ids.slice(0, 2), tips: ["لا تجمع بين أكثر من دواء بنفس المادة الفعالة"] });
     }
 
     const specific = strong.length && strong[0].hit >= 2 && (!top.length || top[0].s < 3);
@@ -169,7 +210,7 @@
       if (ids.length > 1 && (hasAny(q, W.cheap) || hasAny(q, W.pricey))) { const cheap = hasAny(q, W.cheap); ids.sort((a, b) => { const pa = X.P.find(p => p.id == a).price, pb = X.P.find(p => p.id == b).price; return cheap ? pa - pb : pb - pa; }); ids = [ids[0]]; }
       mem.lastIds = ids; mem.lastCat = ids[0] ? X.P.find(p => p.id == ids[0]).cat : mem.lastCat;
       const wa = top.some(x => x.k.wa) || !ids.length;
-      return R(reply + (doseQ ? "\n\nأما الجرعة بالتحديد فالصيدلاني يحددها لك حسب حالتك." : ""), { tips, products: ids, wa, chips: ids.length ? ["ضيف الأول للسلة", "بدائل", "بكم؟"] : [] });
+      return R(reply + (doseQ ? "\n\n" + T("doseNote") : ""), { tips, products: ids, wa, chips: ids.length ? ["ضيف الأول للسلة", "بدائل", "بكم؟"] : [] });
     }
 
     // 6) منتجات: طلب بكمية / سعر / عرض
@@ -178,7 +219,7 @@
       if (asksPrice) { const ids = close.map(h => h.p.id); mem.lastIds = ids; return R(close.map(h => `• ${h.p.name}: ${X.money(h.p.price)}`).join("\n"), { products: ids, chips: ["ضيف الأول للسلة"] }); }
       if (autoAdd) {
         if (close.length === 1 || topS >= close[1].s * 1.6) { const p = close[0].p, qty = qtyOf(); mem.lastIds = [p.id]; return R(`تمام ✅ ضفت ${qty > 1 ? qty + " × " : ""}«${p.name}» للسلة.`, { add: [{ id: p.id, qty }], chips: ["افتح السلة", "أكمل الطلب", "بدائل"] }); }
-        mem.lastIds = close.map(h => h.p.id); return R("عندنا أكثر من خيار، أي واحد تقصد؟ اضغط + على اللي تريده 👇", { products: mem.lastIds });
+        mem.lastIds = close.map(h => h.p.id); return R(T("choose"), { products: mem.lastIds });
       }
       if (hasAny(q, W.cheap) || hasAny(q, W.pricey)) { const arr = [...strong.map(h => h.p)].sort((a, b) => hasAny(q, W.cheap) ? a.price - b.price : b.price - a.price); mem.lastIds = [arr[0].id]; return R(`${hasAny(q, W.cheap) ? "الأرخص" : "الأعلى سعراً"} حسب طلبك:`, { products: [arr[0].id], chips: ["ضيف الأول للسلة", "بدائل"] }); }
       const ids = close.map(h => h.p.id); mem.lastIds = ids; mem.lastCat = close[0].p.cat;
@@ -190,7 +231,7 @@
     if (hasAny(q, W.alt) && (mem.lastCat || ctxIds.length)) {
       const cat = mem.lastCat || X.P.find(p => p.id == ctxIds[0])?.cat;
       const ids = X.P.filter(p => p.cat === cat && !ctxIds.includes(p.id)).slice(0, 3).map(p => p.id);
-      if (ids.length) { mem.lastIds = ids; return R("هذي بدائل من نفس القسم:", { products: ids, chips: ["ضيف الأول للسلة"] }); }
+      if (ids.length) { mem.lastIds = ids; return R(T("alts"), { products: ids, chips: ["ضيف الأول للسلة"] }); }
     }
     if (cats.length && (cats[0].s >= .85)) {
       const c0 = cats[0].c; let arr = X.P.filter(p => p.cat === c0.id);
@@ -198,27 +239,27 @@
       const ids = arr.slice(0, 4).map(p => p.id); mem.lastIds = ids; mem.lastCat = c0.id;
       return R(`قسم «${c0.name}» — ${arr.length} منتج:`, { products: ids, chips: ["ضيف الأول للسلة", "بدائل"] });
     }
-    if (hasPhrase(n, W.list) || hasAny(q, ["اقسام", "منتجات", "منيو"])) return R("هذي أقسامنا — اختار اللي يهمك:", { chips: X.CATS.map(x => x.name).slice(0, 8) });
+    if (hasPhrase(n, W.list) || hasAny(q, ["اقسام", "منتجات", "منيو"])) return R(T("cats"), { chips: X.CATS.map(x => x.name).slice(0, 8) });
 
     // 8) معلومات الصيدلية
-    if (hasPhrase(n, W.delivery)) return R("الطلب سهل: ضيف المنتجات للسلة، اكتب اسمك وعنوانك، وينرسل طلبك جاهز على واتساب الصيدلية. نأكد وياك السعر وأجور ووقت التوصيل. الدفع عند الاستلام 🛵", { action: "cart" });
-    if (hasPhrase(n, W.hours)) return R(`🕘 الدوام: ${X.C.hours}\n📞 ${X.C.phoneDisplay}`, { wa: true });
-    if (hasPhrase(n, W.where)) return R(`📍 العنوان: ${X.C.address}\n🕘 ${X.C.hours}`, { wa: true });
-    if (hasPhrase(n, W.pay)) return R("الدفع عند الاستلام كاش. وإذا تريد طريقة ثانية اتفق وي الصيدلاني على واتساب.", { wa: true });
-    if (hasPhrase(n, W.rx)) return R("للأدوية اللي تحتاج وصفة: صوّر الوصفة وارسلها على واتساب والصيدلاني يجهّز طلبك ويأكد التوفر 📄", { wa: true });
-    if (hasPhrase(n, W.genuine)) return R("نوفّر أدوية ومستلزمات أصلية، وللتأكد من أي منتج بعينه الصيدلاني يجاوبك مباشرة على واتساب.", { wa: true });
+    if (hasPhrase(n, W.delivery)) return R(T("delivery"), { action: "cart" });
+    if (hasPhrase(n, W.hours)) return R(T("hours"), { wa: true });
+    if (hasPhrase(n, W.where)) return R(T("where"), { wa: true });
+    if (hasPhrase(n, W.pay)) return R(T("pay"), { wa: true });
+    if (hasPhrase(n, W.rx)) return R(T("rx"), { wa: true });
+    if (hasPhrase(n, W.genuine)) return R(T("genuine"), { wa: true });
 
     // 9) محادثة عامة
-    if (hasPhrase(n, W.thanks)) return R("الله يعافيك! بخدمتك دائماً 💚 إذا تحتاج أي شي ثاني احچيلي.");
-    if (hasPhrase(n, W.bye)) return R("الله وياك، تشرفنا 🌿 صحة وعافية.");
-    if (hasPhrase(n, W.who)) return R(`أنا مساعد ${X.C.name || "الصيدلية"} الذكي 🤖 أرشّحلك المنتجات، أجاوب عن الأسعار والتوصيل، وأضيف طلبك للسلة. وللحالات الطبية الدقيقة الصيدلاني البشري يتكفّل بيها.`, { chips: ["عندي صداع", "اعرض الأقسام", "كيف أطلب؟"] });
-    if (hasPhrase(n, W.human)) return R("أكيد، تواصل وي الصيدلاني مباشرة على واتساب وراح يجاوبك بأسرع وقت 💬", { wa: true });
-    if (hasAny(q, W.hello) || hasPhrase(n, W.hello)) return R("هلا وغلا! 💚 احچيلي شنو تحس أو شنو تدور عليه وأرشّحلك المنتج المناسب.", { chips: ["عندي صداع", "زكام وكحة", "فيتامينات", "اعرض الأقسام"] });
+    if (hasPhrase(n, W.thanks)) return R(T("thanks"));
+    if (hasPhrase(n, W.bye)) return R(T("bye"));
+    if (hasPhrase(n, W.who)) return R(T("who"), { chips: ["عندي صداع", "اعرض الأقسام", "كيف أطلب؟"] });
+    if (hasPhrase(n, W.human)) return R(T("human"), { wa: true });
+    if (hasAny(q, W.hello) || hasPhrase(n, W.hello)) return R(T("hello"), { chips: ["عندي صداع", "زكام وكحة", "فيتامينات", "اعرض الأقسام"] });
 
     // 10) غامض → اسأل بدل ما تتخبط
-    if (/الم|وجع|يوجع|تعبان|مريض|مو زين|احس/.test(n)) return R("سلامتك 🙏 وين الوجع أو شنو الأعراض بالضبط؟ اختار أو اكتب بالتفصيل:", { chips: ["صداع", "معدة وحموضة", "كحة وحلق", "حرارة", "ظهر ومفاصل", "أسنان"] });
-    return R("ما فهمت عليك تماماً 🙏 جرّب توضّح أكثر، مثلاً: «عندي صداع» أو «بكم الباراسيتامول» أو «أريد فيتامين سي». وإذا حالتك تحتاج صيدلاني، راسله على واتساب.", { wa: true, chips: ["اعرض الأقسام", "عندي صداع", "كيف أطلب؟"] });
+    if (/الم|وجع|يوجع|تعبان|مريض|مو زين|احس/.test(n)) return R(T("askSymptom"), { chips: ["صداع", "معدة وحموضة", "كحة وحلق", "حرارة", "ظهر ومفاصل", "أسنان"] });
+    return R(T("unknown"), { wa: true, chips: ["اعرض الأقسام", "عندي صداع", "كيف أطلب؟"] });
   }
 
-  window.AsasAI = { answer, norm, stem, toks };
+  window.AsasAI = { answer, norm, stem, toks, defaultChat, fill, DEFAULT_TEXTS };
 })();

@@ -36,7 +36,7 @@
   }
   function norm(s) {
     return { brand: Object.assign({}, D.brand, s.brand), hero: Object.assign({}, D.hero, s.hero), marquee: s.marquee || D.marquee,
-      config: Object.assign({}, D.config, s.config), categories: s.categories || clone(D.categories), products: s.products || clone(D.products) };
+      config: Object.assign({}, D.config, s.config), categories: s.categories || clone(D.categories), products: s.products || clone(D.products), chat: s.chat || window.AsasAI.defaultChat() };
   }
 
   /* ---------- أدوات الصور ---------- */
@@ -54,11 +54,11 @@
   }
 
   /* ---------- التنقل ---------- */
-  const TITLES = { products: "المنتجات", cats: "الأقسام", brand: "الهوية والشعار", text: "نصوص الواجهة", contact: "التواصل", publish: "النشر والنسخ الاحتياطي" };
+  const TITLES = { chat: "ردود الشات", products: "المنتجات", cats: "الأقسام", brand: "الهوية والشعار", text: "نصوص الواجهة", contact: "التواصل", publish: "النشر والنسخ الاحتياطي" };
   $("#tabs").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (b) go(b.dataset.tab); });
   $("#goPublish").onclick = () => go("publish");
   function go(t) { tab = t; $$("#tabs button").forEach(b => b.classList.toggle("is-on", b.dataset.tab === t)); render(); scrollTo({ top: 0 }); }
-  function render() { $("#title").textContent = TITLES[tab]; $("#topAct").innerHTML = ""; ({ products: vProducts, cats: vCats, brand: vBrand, text: vText, contact: vContact, publish: vPublish })[tab](); }
+  function render() { $("#title").textContent = TITLES[tab]; $("#topAct").innerHTML = ""; ({ chat: vChat, products: vProducts, cats: vCats, brand: vBrand, text: vText, contact: vContact, publish: vPublish })[tab](); }
   const catName = id => (S.categories.find(c => c.id === id) || {}).name || "—";
 
   /* ================= المنتجات ================= */
@@ -219,6 +219,97 @@
     S.config[k] = v; touch();
   });
   $("#view").addEventListener("change", e => { if (e.target.dataset.c === "whatsapp") e.target.value = S.config.whatsapp; });
+
+  /* ================= ردود الشات ================= */
+  const TXL = {
+    welcome: ["رسالة الترحيب", "أول رسالة تطلع لما الزبون يفتح الشات"], hello: ["رد التحية", "هلا / مرحبا / السلام عليكم"], thanks: ["رد الشكر", ""], bye: ["رد الوداع", ""],
+    who: ["لما يسأل «منو انت»", ""], human: ["لما يريد يحچي وي صيدلاني", "يظهر معه زر واتساب"], delivery: ["شرح الطلب والتوصيل", "يظهر معه زر فتح السلة"],
+    hours: ["الدوام", "يظهر معه زر واتساب"], where: ["العنوان والموقع", ""], pay: ["طريقة الدفع", ""], rx: ["الوصفات الطبية", ""], genuine: ["أصالة الأدوية", ""],
+    dose: ["أسئلة الجرعات والحمل", "ما تعطي جرعات، حوّلها للصيدلاني"], doseNote: ["ملاحظة تنضاف بعد رد الأعراض لما يسأل عن الجرعة", ""],
+    emergency: ["تنبيه الطوارئ", "يطلع لما يكتب أعراض خطيرة"], askSymptom: ["لما يقول «عندي وجع» بدون تفاصيل", ""], unknown: ["لما ما يفهم", ""],
+    choose: ["لما يكون أكثر من منتج مناسب", ""], alts: ["عرض البدائل", ""], cats: ["عرض الأقسام", ""], cartEmpty: ["السلة فارغة", ""], cartClear: ["بعد تفريغ السلة", ""],
+    checkout: ["إكمال الطلب", ""], checkoutEmpty: ["إكمال الطلب والسلة فارغة", ""], empty: ["رسالة فارغة", ""]
+  };
+  let chatSec = "intents", openI = new Set(), tmem = {}, tcart = {};
+  const lines = s => String(s).split(/\n/).map(x => x.trim()).filter(Boolean);
+  const csv = s => String(s).split(/[\n,،]/).map(x => x.trim()).filter(Boolean);
+  const defChat = () => window.AsasAI.defaultChat();
+
+  function vChat() {
+    $("#topAct").innerHTML = chatSec === "intents" ? `<button class="btn btn--primary" id="addI">＋ موضوع جديد</button>` : "";
+    const sub = `<div class="sub">${[["intents", "🩺 الأعراض والمواضيع"], ["texts", "💬 الردود الثابتة"], ["misc", "⚡ أزرار سريعة والطوارئ"]].map(([k, v]) => `<button data-sec="${k}" class="${chatSec === k ? "is-on" : ""}">${v}</button>`).join("")}</div>`;
+    let main = "";
+    if (chatSec === "intents") main = `<p class="hint" style="margin-bottom:.8rem">كل «موضوع» = أعراض أو سؤال. إذا الزبون كتب وحدة من الكلمات المفتاحية، يرد الشات بالرد اللي تكتبه ويرشّح المنتجات. جرّب الرد من الشات الجانبي مباشرة.</p>` + S.chat.intents.map((k, i) => intentCard(k, i)).join("") + `<div style="margin-top:.8rem"><button class="btn btn--ghost btn--sm" id="resetIntents">↩️ استعادة المواضيع الافتراضية</button></div>`;
+    if (chatSec === "texts") main = `<p class="hint" style="margin-bottom:1rem">تقدر تستعمل المتغيرات: <b>{name}</b> اسم الصيدلية، <b>{hours}</b> الدوام، <b>{address}</b> العنوان، <b>{phone}</b> الرقم — وتتبدل تلقائياً.</p>` +
+      Object.entries(TXL).map(([k, [lab, hint]]) => `<div class="tx"><div><label>${lab}</label><button class="btn btn--ghost btn--sm" data-txreset="${k}">↩️ افتراضي</button></div><textarea data-tx="${k}" style="min-height:70px">${esc(S.chat.texts[k] ?? "")}</textarea>${hint ? `<small>${hint}</small>` : ""}</div>`).join("");
+    if (chatSec === "misc") main = `<div class="card"><h3>الأزرار السريعة تحت الشات</h3><label>كل سطر = زر، والضغط عليه يرسل النص للشات<textarea id="quick" style="min-height:150px">${esc(S.chat.quick.join("\n"))}</textarea></label><button class="btn btn--ghost btn--sm" id="quickDef" style="margin-top:.6rem">↩️ افتراضي</button></div>
+      <div class="card"><h3>كلمات الطوارئ</h3><p class="hint" style="margin:0 0 .6rem">إذا الزبون كتب وحدة منها، يطلع تنبيه الطوارئ بدل الرد العادي. كل سطر = عبارة.</p><textarea id="reds" style="min-height:200px">${esc(S.chat.redFlags.join("\n"))}</textarea><button class="btn btn--ghost btn--sm" id="redsDef" style="margin-top:.6rem">↩️ افتراضي</button></div>`;
+    const ai = $("#addI"); if (ai) ai.onclick = () => { const id = "i" + Date.now().toString(36); S.chat.intents.unshift({ id, name: "موضوع جديد", enabled: true, kw: [], reply: "", tips: [], products: [], find: [], wa: false }); openI.add(id); touch(); vChat(); };
+    $("#view").innerHTML = `${sub}<div class="chatgrid"><div>${main}</div>${testerHTML()}</div>`;
+    renderTester();
+  }
+  function intentCard(k, i) {
+    const pk = S.products.map(p => `<label><input type="checkbox" data-ip="${p.id}" ${(k.products || []).includes(p.id) ? "checked" : ""}>${esc(p.name)}</label>`).join("");
+    return `<details class="icard ${k.enabled === false ? "is-off" : ""}" data-i="${i}" ${openI.has(k.id) ? "open" : ""}>
+      <summary><span class="iname">${esc(k.name || k.id)}</span><small>${(k.kw || []).length} كلمة · ${(k.products || []).length + (k.find || []).length ? "فيه منتجات" : "بدون منتجات"}</small><button type="button" class="switch ${k.enabled === false ? "" : "is-on"}" data-ien title="تفعيل/تعطيل"></button></summary>
+      <div class="ibody">
+        <label>اسم الموضوع (للتنظيم فقط)<input data-ic="name" value="${esc(k.name)}"></label>
+        <label>الكلمات المفتاحية — كلمة أو عبارة بكل سطر (يتحمّل الأخطاء الإملائية البسيطة)<textarea data-ic="kw">${esc((k.kw || []).join("\n"))}</textarea></label>
+        <label>رد الشات<textarea data-ic="reply" style="min-height:120px">${esc(k.reply)}</textarea></label>
+        <label>نصائح إضافية (كل سطر نصيحة)<textarea data-ic="tips" style="min-height:70px">${esc((k.tips || []).join("\n"))}</textarea></label>
+        <label>رشّح منتجات تلقائياً بالبحث (كلمات مفصولة بفاصلة، مثلاً: صداع، مسكن)<input data-ic="find" value="${esc((k.find || []).join("، "))}"></label>
+        <div><label>أو اختر منتجات محددة</label><div class="pick">${pk || "<small>ما كو منتجات</small>"}</div></div>
+        <label class="chk"><input type="checkbox" data-ic="wa" ${k.wa ? "checked" : ""}> أظهر زر «تحدث مع الصيدلاني» مع هذا الرد</label>
+        <div class="acts" style="justify-content:flex-start"><button class="btn btn--ghost btn--sm" data-idup>نسخ</button><button class="btn btn--danger btn--sm" data-idel>حذف الموضوع</button></div>
+      </div></details>`;
+  }
+  const testerHTML = () => `<aside class="tester"><header><span>🧪 جرّب الشات (بتعديلاتك)</span><button type="button" id="tClear">مسح</button></header><div class="tmsgs" id="tmsgs"></div><form id="tform"><input id="tin" placeholder="اكتب مثل زبون..." autocomplete="off"><button class="btn btn--primary btn--sm">إرسال</button></form></aside>`;
+  function renderTester() { const t = $("#tmsgs"); if (t && !t.children.length) tbot("اكتب أي سؤال مثل ما يكتب الزبون، وشوف رد الشات بتعديلاتك الحالية (حتى لو ما نشرتها).", []); }
+  function tmsg(cls, html) { const d = document.createElement("div"); d.className = "tm " + cls; d.innerHTML = html; $("#tmsgs").append(d); $("#tmsgs").scrollTop = 1e9; return d; }
+  function tbot(text, extra, chips) { const d = tmsg("b", esc(text) + (extra && extra.length ? `<small>${extra.join("<br>")}</small>` : "")); if (chips && chips.length) { const c = document.createElement("div"); c.className = "tchips"; c.innerHTML = chips.map(x => `<button type="button">${esc(x)}</button>`).join(""); $("#tmsgs").append(c); } }
+  function tsend(text) {
+    tmsg("u", esc(text));
+    const r = window.AsasAI.answer(text, { PRODUCTS: S.products.filter(p => !p.hidden), CATS: S.categories, C: Object.assign({}, S.config, { name: S.brand.name }), cart: tcart, mem: tmem, CHAT: S.chat });
+    const extra = [];
+    (r.products || []).forEach(id => { const p = S.products.find(x => x.id == id); if (p) extra.push(`🛒 ${esc(p.name)} — ${fmt(p.price)} ${esc(S.config.currency)}`); });
+    if (r.tips && r.tips.length) extra.push("💡 " + r.tips.map(esc).join(" • "));
+    if (r.add) r.add.forEach(x => { tcart[x.id] = (tcart[x.id] || 0) + x.qty; extra.push("✅ أضيف للسلة (تجريبي)"); });
+    if (r.clear) tcart = {}; if (r.wa) extra.push("🟢 زر واتساب الصيدلاني"); if (r.action === "cart") extra.push("🛍️ زر فتح السلة");
+    const d = tmsg("b" + (r.warn ? " w" : ""), esc(r.reply) + (extra.length ? `<small>${extra.join("<br>")}</small>` : ""));
+    if (r.chips && r.chips.length) { const c = document.createElement("div"); c.className = "tchips"; c.innerHTML = r.chips.map(x => `<button type="button">${esc(x)}</button>`).join(""); $("#tmsgs").append(c); $("#tmsgs").scrollTop = 1e9; }
+  }
+  const V = $("#view");
+  V.addEventListener("submit", e => { if (e.target.id === "tform") { e.preventDefault(); const i = $("#tin"); if (i.value.trim()) { tsend(i.value.trim()); i.value = ""; } } });
+  V.addEventListener("click", e => {
+    if (tab !== "chat") return;
+    const sec = e.target.closest("[data-sec]"); if (sec) { chatSec = sec.dataset.sec; vChat(); return; }
+    if (e.target.id === "resetIntents") { if (confirm("استعادة كل المواضيع الافتراضية؟ تعديلاتك على المواضيع تنحذف.")) { S.chat.intents = defChat().intents; touch(); vChat(); } return; }
+    if (e.target.id === "quickDef") { S.chat.quick = defChat().quick; touch(); vChat(); return; }
+    if (e.target.id === "redsDef") { S.chat.redFlags = defChat().redFlags; touch(); vChat(); return; }
+    if (e.target.id === "tClear") { $("#tmsgs").innerHTML = ""; tmem = {}; tcart = {}; renderTester(); return; }
+    const tc = e.target.closest(".tchips button"); if (tc) { tc.parentNode.remove(); tsend(tc.textContent); return; }
+    const rs = e.target.closest("[data-txreset]"); if (rs) { S.chat.texts[rs.dataset.txreset] = window.AsasAI.DEFAULT_TEXTS[rs.dataset.txreset]; touch(); vChat(); return; }
+    const card = e.target.closest(".icard"); if (!card) return; const i = +card.dataset.i, k = S.chat.intents[i];
+    if (e.target.closest("[data-ien]")) { e.preventDefault(); k.enabled = k.enabled === false; touch(); vChat(); }
+    if (e.target.closest("[data-idup]")) { S.chat.intents.splice(i + 1, 0, Object.assign(clone(k), { id: "i" + Date.now().toString(36), name: (k.name || "") + " (نسخة)" })); touch(); vChat(); }
+    if (e.target.closest("[data-idel]")) { if (confirm(`حذف موضوع «${k.name}»؟`)) { S.chat.intents.splice(i, 1); touch(); vChat(); } }
+  });
+  V.addEventListener("toggle", e => { const c = e.target.closest?.(".icard"); if (!c) return; const k = S.chat.intents[+c.dataset.i]; if (k) c.open ? openI.add(k.id) : openI.delete(k.id); }, true);
+  V.addEventListener("input", e => {
+    if (tab !== "chat") return; const t = e.target;
+    if (t.dataset.tx) { S.chat.texts[t.dataset.tx] = t.value; touch(); }
+    if (t.id === "quick") { S.chat.quick = lines(t.value); touch(); }
+    if (t.id === "reds") { S.chat.redFlags = lines(t.value); touch(); }
+    const c = t.closest(".icard"); if (!c) return; const k = S.chat.intents[+c.dataset.i];
+    if (t.dataset.ic) { const f = t.dataset.ic;
+      if (f === "name") { k.name = t.value; $(".iname", c).textContent = t.value || k.id; }
+      else if (f === "kw") { k.kw = csv(t.value); $("summary small", c).textContent = `${k.kw.length} كلمة · ` + ((k.products || []).length + (k.find || []).length ? "فيه منتجات" : "بدون منتجات"); }
+      else if (f === "tips") k.tips = lines(t.value);
+      else if (f === "find") k.find = csv(t.value);
+      else if (f === "wa") k.wa = t.checked;
+      else k[f] = t.value; touch(); }
+    if (t.dataset.ip) { const id = +t.dataset.ip, s = new Set(k.products || []); t.checked ? s.add(id) : s.delete(id); k.products = [...s]; touch(); }
+  });
 
   /* ================= النشر ================= */
   function guessRepo() { const m = location.hostname.match(/^(.+)\.github\.io$/), p = location.pathname.split("/")[1]; return m && p ? `${m[1]}/${p}` : "NAJF8/pharmacy"; }

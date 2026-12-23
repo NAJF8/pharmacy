@@ -169,13 +169,14 @@
   /* ---------- المساعد الذكي ---------- */
   const chat = $("#chat"), body = $("#chatBody");
   const norm = s => (s || "").toLowerCase().replace(/[\u064B-\u0652\u0640]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/\s+/g, " ").trim();
-  const QUICK = ["عندي صداع", "زكام وكحة", "حموضة ومعدة", "فيتامينات للمناعة", "كيف أطلب؟", "دوام الصيدلية"];
+  const CHAT = window.CHAT || window.AsasAI.defaultChat();
+  const QUICK = (CHAT.quick && CHAT.quick.length ? CHAT.quick : window.AsasAI.defaultChat().quick);
   let history = [], greeted = false;
 
   function openChat() {
     chat.classList.add("is-on"); chat.setAttribute("aria-hidden", "false");
     if (innerWidth <= 560) document.body.style.overflow = "hidden";
-    if (!greeted) { greeted = true; botSay("هلا وغلا بيك بـ" + B.name + " 💚\nأنا المساعد الذكي. احچيلي شنو تحس أو شنو تدور عليه، وأرشّحلك المنتج المناسب. (للإرشاد العام فقط، وما أغني عن الطبيب)"); }
+    if (!greeted) { greeted = true; botSay(window.AsasAI.fill((CHAT.texts && CHAT.texts.welcome) || window.AsasAI.DEFAULT_TEXTS.welcome, Object.assign({}, C, { name: B.name }))); }
     setTimeout(() => $("#chatInput").focus({ preventScroll: true }), 500);
   }
   function closeChat() { chat.classList.remove("is-on"); chat.setAttribute("aria-hidden", "true"); document.body.style.overflow = ""; }
@@ -213,7 +214,7 @@
   }
 
   const aiMem = {};
-  function localAI(text) { return window.AsasAI.answer(text, { PRODUCTS, CATS, C, cart, mem: aiMem }); }
+  function localAI(text) { return window.AsasAI.answer(text, { PRODUCTS, CATS, C: Object.assign({}, C, { name: B.name }), cart, mem: aiMem, CHAT }); }
 
   function renderAnswer(r) {
     if (r.clear) { Object.keys(cart).forEach(k => delete cart[k]); save(); renderCart(); syncCards(); }
