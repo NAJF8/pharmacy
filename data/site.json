@@ -117,6 +117,8 @@
   },
   {
    "id": 4,
+   "img": "images/products/p4.jpg",
+   "stock": true,
    "name": "أقراص مص للحلق",
    "desc": "علبة 24 — بنكهة العسل والليمون",
    "cat": "cold",
@@ -137,6 +139,8 @@
   },
   {
    "id": 6,
+   "img": "images/products/p6.jpg",
+   "stock": true,
    "name": "أملاح الإماهة ORS",
    "desc": "10 أكياس — تعويض سوائل الجسم",
    "cat": "digest",
@@ -157,6 +161,8 @@
   },
   {
    "id": 8,
+   "img": "images/products/p8.jpg",
+   "stock": true,
    "name": "بروبيوتيك يومي",
    "desc": "30 كبسولة — لدعم صحة الأمعاء",
    "cat": "digest",
@@ -211,6 +217,8 @@
   },
   {
    "id": 13,
+   "img": "images/products/p13.jpg",
+   "stock": true,
    "name": "كريم الحفاضات",
    "desc": "أنبوب 100 غم — حماية لطيفة",
    "cat": "baby",
@@ -220,6 +228,8 @@
   },
   {
    "id": 14,
+   "img": "images/products/p14.jpg",
+   "stock": true,
    "name": "مناديل مبللة للأطفال",
    "desc": "عبوة 80 منديل — بدون عطر",
    "cat": "baby",

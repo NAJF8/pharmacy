@@ -20,3 +20,5 @@
 | #19 | geraldoswald62 | https://pixabay.com/photos/blood-pressure-monitor-health-1749577/ |
 | #20 | TesaPhotography | https://pixabay.com/photos/diabetes-finger-glucose-diabetic-777002/ |
 | #21 | subarasikiai | https://pixabay.com/photos/thermometer-medicine-pills-cold-6554397/ |
+
+صور المنتجات #4 و#6 و#8 و#13 و#14 رسومات من تصميمنا (SVG) لعلب افتراضية باسم الأساس، بدون أي مصدر خارجي.
