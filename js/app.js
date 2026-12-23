@@ -212,25 +212,12 @@
     return localAI(text);
   }
 
-  function localAI(text) {
-    const n = norm(text);
-    if (window.AI_RED_FLAGS.some(f => n.includes(norm(f)))) {
-      return { warn: true, reply: "⚠️ الأعراض اللي ذكرتها ممكن تكون طارئة. لا تنتظر: توجّه لأقرب طوارئ أو اتصل بالإسعاف فوراً.", tips: [], products: [] };
-    }
-    let best = null, score = 0;
-    for (const k of window.AI_KB) {
-      const s = k.kw.reduce((a, w) => a + (n.includes(norm(w)) ? 1 : 0), 0);
-      if (s > score) { score = s; best = k; }
-    }
-    // بحث مباشر عن اسم منتج
-    const direct = PRODUCTS.filter(p => n.length > 2 && norm(p.name).split(" ").some(w => w.length > 3 && n.includes(w)));
-    if (!best && direct.length) return { reply: "هذي المنتجات اللي لكيتها حسب كلامك:", tips: [], products: direct.slice(0, 3).map(p => p.id) };
-    if (!best) return { reply: "ما فهمت عليك تماماً 🙏 ممكن توضحلي أكثر؟ مثلاً: «عندي صداع» أو «أريد فيتامين للمناعة». وإذا حالتك تحتاج صيدلاني، راسلنا على واتساب.", tips: [], products: [], wa: true };
-    if (best.dynamic === "hours") return { reply: `🕘 الدوام: ${C.hours}\n📍 العنوان: ${C.address}\n📞 ${C.phoneDisplay}`, tips: [], products: [] };
-    return { reply: best.reply, tips: best.tips, products: best.products, action: best.action, wa: ["fever", "baby", "diarrhea"].includes(best.id) };
-  }
+  const aiMem = {};
+  function localAI(text) { return window.AsasAI.answer(text, { PRODUCTS, CATS, C, cart, mem: aiMem }); }
 
   function renderAnswer(r) {
+    if (r.clear) { Object.keys(cart).forEach(k => delete cart[k]); save(); renderCart(); syncCards(); }
+    if (r.add) r.add.forEach(x => setQty(x.id, (cart[x.id] || 0) + (x.qty || 1)));
     const el = push("msg--bot" + (r.warn ? " msg--warn" : ""), "");
     typeInto(el, r.reply, () => {
       if (r.tips && r.tips.length) { const u = document.createElement("div"); u.className = "tips"; u.innerHTML = "<b>نصائح:</b><ul>" + r.tips.map(t => `<li>${t}</li>`).join("") + "</ul>"; el.append(u); }
@@ -241,13 +228,20 @@
       }
       if (r.action === "cart" || r.wa) {
         const a = document.createElement("div"); a.className = "recs";
-        a.innerHTML = r.action === "cart" ? `<button class="chat-link btn btn--primary" type="button" data-cart>افتح السلة</button>` : `<a class="chat-link btn btn--light" style="background:#25d366;color:#052e16" target="_blank" rel="noopener" href="${waLink("السلام عليكم، أريد استشارة صيدلاني 🌿")}"><svg><use href="#i-wa"/></svg>تحدث مع الصيدلاني</a>`;
+        const last = [...history].reverse().find(h => h.role === "user");
+        a.innerHTML = (r.action === "cart" ? `<button class="chat-link btn btn--primary" type="button" data-cart>افتح السلة</button>` : "") +
+          (r.wa ? `<a class="chat-link btn btn--light" style="background:#25d366;color:#052e16" target="_blank" rel="noopener" href="${waLink("السلام عليكم، أريد استشارة صيدلاني 🌿" + (last ? "\nسؤالي: " + last.content : ""))}"><svg><use href="#i-wa"/></svg>تحدث مع الصيدلاني</a>` : "");
         body.append(a);
+      }
+      if (r.chips && r.chips.length) {
+        const c = document.createElement("div"); c.className = "reply-chips";
+        c.innerHTML = r.chips.map(t => `<button type="button">${t}</button>`).join(""); body.append(c);
       }
       scrollChat(); history.push({ role: "assistant", content: r.reply });
     });
   }
   body.addEventListener("click", e => {
+    const rc = e.target.closest(".reply-chips button"); if (rc) { rc.parentNode.remove(); userSay(rc.textContent); return; }
     const b = e.target.closest("[data-rec]"); if (b) { add(+b.dataset.rec, b); toast("انضاف للسلة 🛒"); }
     if (e.target.closest("[data-cart]")) { closeChatMobile(); openCart(); }
   });
