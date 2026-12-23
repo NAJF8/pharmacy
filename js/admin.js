@@ -18,7 +18,7 @@
   function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("is-on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("is-on"), 2400); }
 
   /* ---------- حفظ المسودة ---------- */
-  function touch(silent) { lsSet(DRAFT, JSON.stringify(S)); lsSet(DIRTY, "1"); markDirty(); if (!silent) { /* لا شي */ } }
+  function touch(silent) { try { localStorage.setItem(DRAFT, JSON.stringify(S)); } catch { toast("⚠️ المتصفح ما يكدر يحفظ المسودة (الصور كبيرة)، انشر الآن أو قلّل الصور"); } lsSet(DIRTY, "1"); markDirty(); if (!silent) { /* لا شي */ } }
   function markDirty() { $("#dirty").hidden = lsGet(DIRTY) !== "1"; syncSide(); }
   function syncSide() {
     $("#sideName").textContent = S.brand.name || "لوحة الإدارة";
@@ -90,7 +90,7 @@
     const l = list(), t = $("#tbl");
     t.innerHTML = `<div class="tr th"><span></span><span>المنتج</span><span>القسم</span><span>السعر (د.ع)</span><span>ظاهر</span><span></span></div>` +
       (l.length ? l.map(p => `<div class="tr ${p.hidden ? "is-hidden" : ""}" data-id="${p.id}">
-        <div class="thumb" style="background:color-mix(in srgb,${esc(p.color || "#2ed3a0")} 25%,#fff)">${p.img ? `<img src="${p.img}" alt="">` : "💊"}</div>
+        <label class="thumb" title="اضغط لرفع صورة المنتج" style="background:color-mix(in srgb,${esc(p.color || "#2ed3a0")} 25%,#fff)">${p.img ? `<img src="${p.img}" alt="">` : "📷"}<input type="file" accept="image/*" data-qimg hidden></label>
         <div class="pname"><b>${esc(p.name)}</b><small>${esc(p.desc)}${p.tag ? " · " + esc(p.tag) : ""}</small></div>
         <span>${esc(catName(p.cat))}</span>
         <div class="price-in"><input type="number" min="0" step="250" value="${p.price}" data-price></div>
@@ -99,6 +99,11 @@
   }
   $("#view").addEventListener("input", e => {
     if (e.target.matches("[data-price]")) { const p = S.products.find(x => x.id == e.target.closest(".tr").dataset.id); p.price = Math.max(0, +e.target.value || 0); touch(); }
+  });
+  $("#view").addEventListener("change", async e => {
+    if (!e.target.matches("[data-qimg]")) return; const f = e.target.files[0]; if (!f) return;
+    const p = S.products.find(x => x.id == e.target.closest(".tr").dataset.id);
+    try { p.img = await resize(f, 420, "image/webp", .82); touch(); rows(); toast("انرفعت الصورة ✓"); } catch { toast("تعذّر قراءة الصورة"); }
   });
   $("#view").addEventListener("click", e => {
     const row = e.target.closest(".tr[data-id]"); if (!row) return;

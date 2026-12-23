@@ -390,7 +390,8 @@ em{font-style:normal;color:var(--mint-2)}
 .ai-sec::after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(rgba(98,70,234,.35),transparent 65%);bottom:-220px;inset-inline-end:-120px;filter:blur(30px);animation:drift 16s infinite alternate ease-in-out}
 .ai-demo{background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.04));box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 30px 60px -30px #000}
 
-.card__art img.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.card__art:has(img.photo){background:#fff}
+.card__art img.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:6%;transition:transform .7s var(--ease)}
 .card:hover .card__art img.photo{transform:scale(1.07)}
 .line__art img.photo,.rec .line__art img.photo{width:100%;height:100%;object-fit:cover;border-radius:inherit}
 .brand__mark img,.intro__logo img{width:100%;height:100%;object-fit:contain;border-radius:inherit}
