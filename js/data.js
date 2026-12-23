@@ -27,27 +27,27 @@ window.CATEGORIES = [
 
 /* الأسعار والأسماء هنا أمثلة — استبدلها بمنتجات صيدليتك الحقيقية */
 window.PRODUCTS = [
-  { id: 1,  name: "باراسيتامول 500 ملغم", desc: "علبة 24 قرص — للصداع والحرارة", cat: "pain",    price: 2500,  type: "box",    color: "#2ed3a0" },
-  { id: 2,  name: "إيبوبروفين 400 ملغم",  desc: "علبة 20 قرص — لآلام الأسنان والمفاصل", cat: "pain", price: 3500, type: "box", color: "#f0b429" },
-  { id: 3,  name: "شراب كحة بالأعشاب",    desc: "عبوة 120 مل — لتهدئة السعال",        cat: "cold",    price: 6000,  type: "syrup",  color: "#e07a5f", tag: "الأكثر طلباً" },
-  { id: 4,  name: "أقراص مص للحلق",       desc: "علبة 24 — بنكهة العسل والليمون",     cat: "cold",    price: 3000,  type: "strip",  color: "#f4c542" },
-  { id: 5,  name: "بخاخ ماء البحر للأنف", desc: "عبوة 100 مل — لتنظيف الأنف",         cat: "cold",    price: 4500,  type: "spray",  color: "#5fb7d4" },
+  { id: 1, img: "images/products/p1.jpg", stock: true, name: "باراسيتامول 500 ملغم", desc: "علبة 24 قرص — للصداع والحرارة", cat: "pain",    price: 2500,  type: "box",    color: "#2ed3a0" },
+  { id: 2, img: "images/products/p2.jpg", stock: true, name: "إيبوبروفين 400 ملغم",  desc: "علبة 20 قرص — لآلام الأسنان والمفاصل", cat: "pain", price: 3500, type: "box", color: "#f0b429" },
+  { id: 3, img: "images/products/p3.jpg", stock: true, name: "شراب كحة بالأعشاب",    desc: "عبوة 120 مل — لتهدئة السعال",        cat: "cold",    price: 6000,  type: "syrup",  color: "#e07a5f", tag: "الأكثر طلباً" },
+  { id: 4, name: "أقراص مص للحلق",       desc: "علبة 24 — بنكهة العسل والليمون",     cat: "cold",    price: 3000,  type: "strip",  color: "#f4c542" },
+  { id: 5, img: "images/products/p5.jpg", stock: true, name: "بخاخ ماء البحر للأنف", desc: "عبوة 100 مل — لتنظيف الأنف",         cat: "cold",    price: 4500,  type: "spray",  color: "#5fb7d4" },
   { id: 6,  name: "أملاح الإماهة ORS",    desc: "10 أكياس — تعويض سوائل الجسم",       cat: "digest",  price: 1500,  type: "strip",  color: "#7bc96f" },
-  { id: 7,  name: "أقراص مضادة للحموضة",  desc: "علبة 30 قرص قابلة للمضغ",            cat: "digest",  price: 3500,  type: "box",    color: "#8fd3c1" },
+  { id: 7, img: "images/products/p7.jpg", stock: true, name: "أقراص مضادة للحموضة",  desc: "علبة 30 قرص قابلة للمضغ",            cat: "digest",  price: 3500,  type: "box",    color: "#8fd3c1" },
   { id: 8,  name: "بروبيوتيك يومي",       desc: "30 كبسولة — لدعم صحة الأمعاء",       cat: "digest",  price: 18000, type: "bottle", color: "#2ed3a0", tag: "جديد" },
-  { id: 9,  name: "فيتامين C فوّار 1000", desc: "20 قرص فوّار — دعم المناعة",         cat: "vitamins",price: 9000,  type: "tube",   color: "#ff9f1c" },
-  { id: 10, name: "فيتامين D3 أقراص",     desc: "60 قرص — للعظام والمناعة",           cat: "vitamins",price: 12000, type: "bottle", color: "#f0b429" },
-  { id: 11, name: "مولتي فيتامين يومي",   desc: "30 قرص — طاقة وحيوية",               cat: "vitamins",price: 22000, type: "bottle", color: "#2a9d8f" },
-  { id: 12, name: "أوميغا 3",             desc: "60 كبسولة — للقلب والدماغ",          cat: "vitamins",price: 25000, type: "bottle", color: "#4d9de0" },
+  { id: 9, img: "images/products/p9.jpg", stock: true, name: "فيتامين C فوّار 1000", desc: "20 قرص فوّار — دعم المناعة",         cat: "vitamins",price: 9000,  type: "tube",   color: "#ff9f1c" },
+  { id: 10, img: "images/products/p10.jpg", stock: true, name: "فيتامين D3 أقراص",     desc: "60 قرص — للعظام والمناعة",           cat: "vitamins",price: 12000, type: "bottle", color: "#f0b429" },
+  { id: 11, img: "images/products/p11.jpg", stock: true, name: "مولتي فيتامين يومي",   desc: "30 قرص — طاقة وحيوية",               cat: "vitamins",price: 22000, type: "bottle", color: "#2a9d8f" },
+  { id: 12, img: "images/products/p12.jpg", stock: true, name: "أوميغا 3",             desc: "60 كبسولة — للقلب والدماغ",          cat: "vitamins",price: 25000, type: "bottle", color: "#4d9de0" },
   { id: 13, name: "كريم الحفاضات",        desc: "أنبوب 100 غم — حماية لطيفة",         cat: "baby",    price: 5500,  type: "tube",   color: "#f7a8b8" },
   { id: 14, name: "مناديل مبللة للأطفال", desc: "عبوة 80 منديل — بدون عطر",           cat: "baby",    price: 3000,  type: "box",    color: "#b8e0f6" },
-  { id: 15, name: "واقي شمس SPF 50",      desc: "أنبوب 50 مل — حماية عالية",          cat: "skin",    price: 16000, type: "tube",   color: "#ffb703", tag: "الأكثر طلباً" },
-  { id: 16, name: "مرطب بشرة مكثّف",      desc: "عبوة 200 مل — للبشرة الجافة",        cat: "skin",    price: 11000, type: "bottle", color: "#9bd1c5" },
-  { id: 17, name: "معقّم جروح",           desc: "عبوة 100 مل — تعقيم موضعي",          cat: "first",   price: 3500,  type: "spray",  color: "#e76f51" },
-  { id: 18, name: "علبة إسعافات منزلية",  desc: "ضمادات، شاش، لاصق طبي",              cat: "first",   price: 8000,  type: "kit",    color: "#e63946" },
-  { id: 19, name: "جهاز قياس الضغط",      desc: "رقمي للذراع — ذاكرة وشاشة كبيرة",    cat: "devices", price: 55000, type: "device", color: "#2ed3a0" },
-  { id: 20, name: "جهاز قياس السكر",      desc: "مع 10 شرائط فحص",                    cat: "devices", price: 35000, type: "device", color: "#4d9de0" },
-  { id: 21, name: "ميزان حرارة رقمي",     desc: "قراءة سريعة بدقة عالية",             cat: "devices", price: 6000,  type: "device", color: "#f0b429" }
+  { id: 15, img: "images/products/p15.jpg", stock: true, name: "واقي شمس SPF 50",      desc: "أنبوب 50 مل — حماية عالية",          cat: "skin",    price: 16000, type: "tube",   color: "#ffb703", tag: "الأكثر طلباً" },
+  { id: 16, img: "images/products/p16.jpg", stock: true, name: "مرطب بشرة مكثّف",      desc: "عبوة 200 مل — للبشرة الجافة",        cat: "skin",    price: 11000, type: "bottle", color: "#9bd1c5" },
+  { id: 17, img: "images/products/p17.jpg", stock: true, name: "معقّم جروح",           desc: "عبوة 100 مل — تعقيم موضعي",          cat: "first",   price: 3500,  type: "spray",  color: "#e76f51" },
+  { id: 18, img: "images/products/p18.jpg", stock: true, name: "علبة إسعافات منزلية",  desc: "ضمادات، شاش، لاصق طبي",              cat: "first",   price: 8000,  type: "kit",    color: "#e63946" },
+  { id: 19, img: "images/products/p19.jpg", stock: true, name: "جهاز قياس الضغط",      desc: "رقمي للذراع — ذاكرة وشاشة كبيرة",    cat: "devices", price: 55000, type: "device", color: "#2ed3a0" },
+  { id: 20, img: "images/products/p20.jpg", stock: true, name: "جهاز قياس السكر",      desc: "مع 10 شرائط فحص",                    cat: "devices", price: 35000, type: "device", color: "#4d9de0" },
+  { id: 21, img: "images/products/p21.jpg", stock: true, name: "ميزان حرارة رقمي",     desc: "قراءة سريعة بدقة عالية",             cat: "devices", price: 6000,  type: "device", color: "#f0b429" }
 ];
 
 /* قاعدة معرفة المساعد الذكي (محلية). كل نية: كلمات مفتاحية → رد + منتجات مقترحة */

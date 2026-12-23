@@ -404,3 +404,5 @@ body:has(.preview-bar) .header{top:30px}
 .reply-chips button{padding:.4rem .85rem;border-radius:99px;border:1px solid var(--mint-2);color:var(--ink);background:#fff;font-size:.83rem;font-weight:600;transition:.25s}
 .reply-chips button:hover{background:var(--mint)}
 .recs .chat-link{justify-content:center;font-size:.9rem;padding:.7rem 1rem}
+.card__art img.photo.stock{padding:0;object-fit:cover}
+.card__art:has(img.photo.stock){background:#eee}

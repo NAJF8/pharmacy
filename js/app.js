@@ -42,7 +42,7 @@
     kit:    c => `<svg class="art" viewBox="0 0 100 100"><path d="M38 28v-8a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v8" fill="none" stroke="#1b3a31" stroke-width="5"/><rect x="12" y="28" width="76" height="54" rx="12" fill="${c}"/><rect x="40" y="40" width="20" height="30" rx="4" fill="#fff"/><rect x="35" y="45" width="30" height="20" rx="4" fill="#fff"/></svg>`,
     device: c => `<svg class="art" viewBox="0 0 100 100"><rect x="18" y="14" width="64" height="72" rx="16" fill="#1b3a31"/><rect x="26" y="22" width="48" height="30" rx="8" fill="${c}"/><path d="M32 40h8l4-8 6 14 4-6h8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38" cy="68" r="6" fill="#fff"/><circle cx="62" cy="68" r="6" fill="${c}"/></svg>`
   };
-  const art = p => p.img ? `<img class="photo" src="${p.img}" alt="" loading="lazy">` : (ART[p.type] || ART.box)(p.color);
+  const art = p => p.img ? `<img class="photo${p.stock ? " stock" : ""}" src="${p.img}" alt="" loading="lazy">` : (ART[p.type] || ART.box)(p.color);
   const catName = id => (CATS.find(c => c.id === id) || {}).name || "";
 
   /* ---------- السلة ---------- */

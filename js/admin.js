@@ -103,7 +103,7 @@
   $("#view").addEventListener("change", async e => {
     if (!e.target.matches("[data-qimg]")) return; const f = e.target.files[0]; if (!f) return;
     const p = S.products.find(x => x.id == e.target.closest(".tr").dataset.id);
-    try { p.img = await resize(f, 420, "image/webp", .82); touch(); rows(); toast("انرفعت الصورة ✓"); } catch { toast("تعذّر قراءة الصورة"); }
+    try { p.img = await resize(f, 420, "image/webp", .82); delete p.stock; touch(); rows(); toast("انرفعت الصورة ✓"); } catch { toast("تعذّر قراءة الصورة"); }
   });
   $("#view").addEventListener("click", e => {
     const row = e.target.closest(".tr[data-id]"); if (!row) return;
@@ -132,7 +132,7 @@
     const f = pf.elements, o = { name: f.name.value.trim(), desc: f.desc.value.trim(), cat: f.cat.value, price: Math.max(0, +f.price.value || 0), tag: f.tag.value.trim(), type: f.type.value, color: f.color.value, hidden: f.hidden.checked };
     if (pImg) o.img = pImg;
     if (!o.name) return;
-    if (editing) { Object.assign(editing, o); if (!pImg) delete editing.img; }
+    if (editing) { const changed = pImg !== editing.img; Object.assign(editing, o); if (!pImg) delete editing.img; if (changed || !pImg) delete editing.stock; }
     else S.products.unshift(Object.assign({ id: Math.max(0, ...S.products.map(p => +p.id || 0)) + 1 }, o));
     touch(); dlg.close(); rows(); toast("انحفظ المنتج ✓");
   });
