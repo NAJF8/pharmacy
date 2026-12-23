@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="index,follow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>صيدلية الأساس — صحتك أساسنا</title>
 <meta name="claude:search" content="موقع صيدلية عربي (RTL) باسم صيدلية الأساس: افتتاحية بكبسولة تنفتح، أقسام ومنتجات مع سلة، إرسال الطلب عبر واتساب، ومساعد ذكي بالشات. تصميم أخضر وكريمي بحركات ناعمة، يشبه مواقع المتاجر الصحية الحديثة.">
@@ -49,8 +50,8 @@
     <div class="capsule-wrap" id="introCapsule"></div>
     <div class="intro__brand">
       <div class="intro__logo"><svg viewBox="0 0 24 24"><use href="#i-cross"/></svg></div>
-      <h1>صيدلية الأساس</h1>
-      <p>صحتك... أساسنا</p>
+      <h1 data-bind="name">صيدلية الأساس</h1>
+      <p data-bind="tagline">صحتك... أساسنا</p>
     </div>
   </div>
   <button class="intro__skip" id="introSkip">تخطّي</button>
@@ -65,7 +66,7 @@
       <span class="brand__mark">
         <svg viewBox="0 0 48 48"><g transform="rotate(40 24 24)"><rect x="14" y="4" width="20" height="40" rx="10" fill="#f3efe3"/><path d="M14 24V14a10 10 0 0 1 20 0v10z" fill="#2ed3a0"/><path d="M14 24h20" stroke="#06261f" stroke-width="1.5"/></g></svg>
       </span>
-      <span class="brand__txt"><b>الأساس</b><small>صيدلية</small></span>
+      <span class="brand__txt"><b data-bind="short">الأساس</b><small data-bind="type">صيدلية</small></span>
     </a>
     <nav class="nav" id="nav">
       <a href="#categories">الأقسام</a>
@@ -92,13 +93,13 @@
   </div>
   <div class="container hero__grid">
     <div class="hero__copy">
-      <span class="eyebrow reveal"><i class="dot"></i> صيدلية الأساس · استشارة وتوصيل</span>
+      <span class="eyebrow reveal"><i class="dot"></i> <span data-bind="eyebrow">صيدلية الأساس · استشارة وتوصيل</span></span>
       <h2 class="hero__title">
-        <span class="split">صحتك</span>
-        <span class="split split--accent">أساسنا</span>
-        <span class="split">وطلبك لباب بيتك.</span>
+        <span class="split" data-bind="l1">صحتك</span>
+        <span class="split split--accent" data-bind="l2">أساسنا</span>
+        <span class="split" data-bind="l3">وطلبك لباب بيتك.</span>
       </h2>
-      <p class="hero__lead reveal">أدوية ومستلزمات صحية أصلية، وصيدلاني يجاوبك بأي وقت. اختار طلبك، وأرسله بضغطة وحدة على واتساب.</p>
+      <p class="hero__lead reveal" data-bind="lead">أدوية ومستلزمات صحية أصلية، وصيدلاني يجاوبك بأي وقت. اختار طلبك، وأرسله بضغطة وحدة على واتساب.</p>
       <div class="hero__cta reveal">
         <a href="#products" class="btn btn--primary magnetic"><span>تسوّق الآن</span><svg><use href="#i-arrow"/></svg></a>
         <button class="btn btn--ghost magnetic" data-open-ai><svg><use href="#i-spark"/></svg><span>اسأل المساعد الذكي</span></button>
@@ -123,10 +124,7 @@
 
 <!-- شريط متحرك -->
 <div class="marquee" aria-hidden="true">
-  <div class="marquee__track">
-    <span>أدوية أصلية</span><i>✚</i><span>استشارة صيدلاني</span><i>✚</i><span>توصيل لباب البيت</span><i>✚</i><span>خصوصية تامة</span><i>✚</i><span>طلب عبر واتساب</span><i>✚</i>
-    <span>أدوية أصلية</span><i>✚</i><span>استشارة صيدلاني</span><i>✚</i><span>توصيل لباب البيت</span><i>✚</i><span>خصوصية تامة</span><i>✚</i><span>طلب عبر واتساب</span><i>✚</i>
-  </div>
+  <div class="marquee__track" id="marqTrack"></div>
 </div>
 
 <!-- الأقسام (Bento) -->
@@ -181,13 +179,13 @@
 <section class="section ai-sec" id="ai">
   <div class="container ai-sec__grid">
     <div class="ai-sec__copy">
-      <span class="eyebrow eyebrow--light reveal"><svg><use href="#i-spark"/></svg> مساعد الأساس الذكي</span>
+      <span class="eyebrow eyebrow--light reveal"><svg><use href="#i-spark"/></svg> <span data-bind="assistantSmart">مساعد الأساس الذكي</span></span>
       <h2 class="reveal">احچي وياه <em>مثل ما تحچي</em> وي صيدلاني.</h2>
       <p class="reveal">اكتب شنو تحس أو شنو تدور عليه، ويرشّحلك المنتجات المناسبة ويضيفها للسلة. للإرشاد العام فقط، ولا يغني عن الطبيب.</p>
       <button class="btn btn--primary magnetic reveal" data-open-ai><svg><use href="#i-spark"/></svg><span>ابدأ المحادثة</span></button>
     </div>
     <div class="ai-demo reveal">
-      <div class="ai-demo__bar"><i></i><i></i><i></i><span>مساعد الأساس</span></div>
+      <div class="ai-demo__bar"><i></i><i></i><i></i><span data-bind="assistant">مساعد الأساس</span></div>
       <div class="bubble bubble--user">عندي صداع من الصبح</div>
       <div class="bubble bubble--bot">الصداع غالباً سببه قلة نوم أو جفاف. اشرب ماي زين وارتاح، وهذي منتجات تنفعك 👇</div>
       <div class="mini-prod"><span style="background:#2ed3a0"></span><b>باراسيتامول 500</b><em>2,500 د.ع</em></div>
@@ -215,7 +213,7 @@
 
 <footer class="footer">
   <div class="container footer__in">
-    <span>© <span id="yr"></span> صيدلية الأساس. جميع الحقوق محفوظة.</span>
+    <span>© <span id="yr"></span> <span data-bind="name">صيدلية الأساس</span>. جميع الحقوق محفوظة.</span>
     <span class="footer__note">المحتوى للتوعية العامة ولا يغني عن استشارة الطبيب أو الصيدلاني.</span>
   </div>
 </footer>
@@ -232,7 +230,7 @@
 
 <!-- زر واتساب عائم -->
 <a class="wa-fab magnetic" id="waFab" target="_blank" rel="noopener" aria-label="واتساب"><svg><use href="#i-wa"/></svg></a>
-<button class="ai-fab magnetic" data-open-ai aria-label="المساعد الذكي"><svg><use href="#i-spark"/></svg><span>اسأل الأساس</span></button>
+<button class="ai-fab magnetic" data-open-ai aria-label="المساعد الذكي"><svg><use href="#i-spark"/></svg><span data-bind="ask">اسأل الأساس</span></button>
 
 <!-- السلة -->
 <div class="overlay" id="overlay"></div>
@@ -261,7 +259,7 @@
 <section class="chat" id="chat" aria-label="مساعد الأساس الذكي" aria-hidden="true">
   <header class="chat__head">
     <div class="chat__av"><svg><use href="#i-spark"/></svg><i></i></div>
-    <div><b>مساعد الأساس</b><small>متصل · يرد فوراً</small></div>
+    <div><b data-bind="assistant">مساعد الأساس</b><small>متصل · يرد فوراً</small></div>
     <button class="icon-btn" data-close-chat aria-label="إغلاق"><svg><use href="#i-close"/></svg></button>
   </header>
   <div class="chat__body" id="chatBody"></div>
@@ -275,6 +273,6 @@
 <div class="toast" id="toast"></div>
 
 <script src="js/data.js"></script>
-<script src="js/app.js"></script>
+<script src="js/loader.js"></script>
 </body>
 </html>

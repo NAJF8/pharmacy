@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة الإدارة — صيدلية الأساس</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Readex+Pro:wght@300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="side__brand"><span class="logo" id="sideLogo">✚</span><div><b id="sideName">لوحة الإدارة</b><small>تحكم كامل بالموقع</small></div></div>
+    <nav id="tabs">
+      <button data-tab="products" class="is-on">🛒 المنتجات</button>
+      <button data-tab="cats">🗂️ الأقسام</button>
+      <button data-tab="brand">🎨 الهوية والشعار</button>
+      <button data-tab="text">✍️ نصوص الواجهة</button>
+      <button data-tab="contact">📞 التواصل</button>
+      <button data-tab="publish">🚀 النشر والنسخ</button>
+    </nav>
+    <div class="side__foot">
+      <a href="index.html?preview=1" target="_blank" rel="noopener" class="btn btn--ghost" id="previewBtn">👁️ معاينة التعديلات</a>
+      <button class="btn btn--primary" id="goPublish">نشر على الموقع</button>
+      <small id="dirty" class="dirty" hidden>● توجد تعديلات غير منشورة</small>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="top"><h1 id="title"></h1><div class="top__act" id="topAct"></div></header>
+    <section id="view"></section>
+  </main>
+</div>
+
+<!-- نافذة المنتج -->
+<dialog id="pdlg">
+  <form method="dialog" id="pform" class="dlg">
+    <header><h2 id="pdlgTitle">منتج</h2><button type="button" class="x" data-close>✕</button></header>
+    <div class="dlg__body">
+      <label>اسم المنتج<input name="name" required></label>
+      <label>الوصف<input name="desc" placeholder="مثلاً: علبة 24 قرص — للصداع"></label>
+      <div class="row">
+        <label>القسم<select name="cat" id="pcat"></select></label>
+        <label>السعر (د.ع)<input name="price" type="number" min="0" step="1" required inputmode="numeric"></label>
+      </div>
+      <div class="row">
+        <label>شارة (اختياري)<input name="tag" placeholder="جديد / الأكثر طلباً"></label>
+        <label>شكل الرسمة<select name="type">
+          <option value="box">علبة</option><option value="bottle">قنينة</option><option value="syrup">شراب</option><option value="tube">أنبوب</option>
+          <option value="spray">بخاخ</option><option value="strip">شريط أقراص</option><option value="kit">حقيبة إسعاف</option><option value="device">جهاز</option>
+        </select></label>
+      </div>
+      <div class="row">
+        <label>لون الرسمة<input name="color" type="color" value="#2ed3a0"></label>
+        <label class="chk"><input name="hidden" type="checkbox"> إخفاء المنتج من الموقع</label>
+      </div>
+      <div class="imgbox">
+        <div class="imgbox__prev" id="pimgPrev">بدون صورة</div>
+        <div><label class="btn btn--ghost">📷 رفع صورة المنتج<input type="file" accept="image/*" id="pimg" hidden></label>
+          <button type="button" class="btn btn--ghost" id="pimgDel">إزالة الصورة</button>
+          <small>إذا ما تحط صورة، تظهر الرسمة الملونة.</small></div>
+      </div>
+    </div>
+    <footer><button type="button" class="btn btn--ghost" data-close>إلغاء</button><button class="btn btn--primary" value="ok">حفظ المنتج</button></footer>
+  </form>
+</dialog>
+
+<div class="toast" id="toast"></div>
+<script src="js/data.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

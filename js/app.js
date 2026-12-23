@@ -2,7 +2,27 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const C = window.CONFIG, PRODUCTS = window.PRODUCTS, CATS = window.CATEGORIES;
+  const C = window.CONFIG, PRODUCTS = window.PRODUCTS, CATS = window.CATEGORIES, B = window.BRAND, HERO = window.HERO;
+
+  /* ---------- تطبيق الهوية والنصوص (من لوحة الإدارة) ---------- */
+  (function applyBrand() {
+    const hex2rgb = h => { const m = /^#?([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i.exec(h || ""); return m ? [1, 2, 3].map(i => parseInt(m[i], 16)).join(",") : null; };
+    const root = document.documentElement.style;
+    if (B.ink && hex2rgb(B.ink)) { root.setProperty("--ink", B.ink); root.setProperty("--ink-rgb", hex2rgb(B.ink)); }
+    if (B.mint && hex2rgb(B.mint)) { root.setProperty("--mint", B.mint); root.setProperty("--mint-rgb", hex2rgb(B.mint)); }
+    const t = {
+      name: B.name, short: B.short, type: B.type, tagline: B.tagline, eyebrow: B.name + " · استشارة وتوصيل",
+      assistant: "مساعد " + B.short, assistantSmart: "مساعد " + B.short + " الذكي", ask: "اسأل " + B.short,
+      lead: HERO.lead, l1: HERO.l1, l2: HERO.l2, l3: HERO.l3
+    };
+    document.querySelectorAll("[data-bind]").forEach(el => { const v = t[el.dataset.bind]; if (v != null) el.textContent = v; });
+    document.title = B.name + (B.tagline ? " — " + B.tagline : "");
+    if (B.logo) document.querySelectorAll(".brand__mark,.intro__logo").forEach(el => { el.innerHTML = `<img src="${B.logo}" alt="${B.name}">`; el.classList.add("has-logo"); });
+    const items = (window.MARQUEE || []).filter(Boolean);
+    const tr = document.getElementById("marqTrack");
+    if (tr && items.length) { const one = items.map(x => `<span>${x.replace(/[<>&]/g, "")}</span><i>✚</i>`).join(""); tr.innerHTML = one + one + one + one; }
+    if (window.PREVIEW) { const b = document.createElement("div"); b.className = "preview-bar"; b.textContent = "وضع المعاينة — هذي تعديلات غير منشورة بعد"; document.body.prepend(b); }
+  })();
   const money = n => n.toLocaleString("en-US") + " " + C.currency;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fine = matchMedia("(pointer:fine)").matches;
@@ -22,12 +42,13 @@
     kit:    c => `<svg class="art" viewBox="0 0 100 100"><path d="M38 28v-8a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v8" fill="none" stroke="#1b3a31" stroke-width="5"/><rect x="12" y="28" width="76" height="54" rx="12" fill="${c}"/><rect x="40" y="40" width="20" height="30" rx="4" fill="#fff"/><rect x="35" y="45" width="30" height="20" rx="4" fill="#fff"/></svg>`,
     device: c => `<svg class="art" viewBox="0 0 100 100"><rect x="18" y="14" width="64" height="72" rx="16" fill="#1b3a31"/><rect x="26" y="22" width="48" height="30" rx="8" fill="${c}"/><path d="M32 40h8l4-8 6 14 4-6h8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38" cy="68" r="6" fill="#fff"/><circle cx="62" cy="68" r="6" fill="${c}"/></svg>`
   };
-  const art = p => (ART[p.type] || ART.box)(p.color);
+  const art = p => p.img ? `<img class="photo" src="${p.img}" alt="" loading="lazy">` : (ART[p.type] || ART.box)(p.color);
   const catName = id => (CATS.find(c => c.id === id) || {}).name || "";
 
   /* ---------- السلة ---------- */
   let cart = {};
   try { cart = JSON.parse(localStorage.getItem("asas_cart") || "{}"); } catch { cart = {}; }
+  Object.keys(cart).forEach(id => { if (!PRODUCTS.some(p => p.id == id)) delete cart[id]; });
   const ss = { get: k => { try { return sessionStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch {} } };
   const save = () => { try { localStorage.setItem("asas_cart", JSON.stringify(cart)); } catch {} };
   const count = () => Object.values(cart).reduce((a, b) => a + b, 0);
@@ -63,6 +84,7 @@
     }
     body.innerHTML = ids.map(id => {
       const p = PRODUCTS.find(x => x.id == id);
+      if (!p) { delete cart[id]; return ""; }
       return `<div class="line" style="--c:${p.color}"><div class="line__art">${art(p)}</div>
         <div class="line__info"><b>${p.name}</b><small>${money(p.price * cart[id])}</small></div>
         <div class="stepper"><button data-dec="${id}" aria-label="نقص"><svg><use href="#i-minus"/></svg></button><b>${cart[id]}</b><button data-inc="${id}" aria-label="زيادة"><svg><use href="#i-plus"/></svg></button></div></div>`;
@@ -153,7 +175,7 @@
   function openChat() {
     chat.classList.add("is-on"); chat.setAttribute("aria-hidden", "false");
     if (innerWidth <= 560) document.body.style.overflow = "hidden";
-    if (!greeted) { greeted = true; botSay("هلا وغلا بيك بصيدلية الأساس 💚\nأنا المساعد الذكي. احچيلي شنو تحس أو شنو تدور عليه، وأرشّحلك المنتج المناسب. (للإرشاد العام فقط، وما أغني عن الطبيب)"); }
+    if (!greeted) { greeted = true; botSay("هلا وغلا بيك بـ" + B.name + " 💚\nأنا المساعد الذكي. احچيلي شنو تحس أو شنو تدور عليه، وأرشّحلك المنتج المناسب. (للإرشاد العام فقط، وما أغني عن الطبيب)"); }
     setTimeout(() => $("#chatInput").focus({ preventScroll: true }), 500);
   }
   function closeChat() { chat.classList.remove("is-on"); chat.setAttribute("aria-hidden", "true"); document.body.style.overflow = ""; }
